@@ -1,0 +1,1299 @@
+/* =================================
+   IMPORTS & VARIABLES
+   ================================= */
+   @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+   :root {
+     /* Colors */
+     --ocean: #013B73;   /* Biru tua (Utama) */
+     --sea: #00A6FB;     /* Biru muda (Sekunder/Aksen) */
+     --text-dark: #222;
+     --text-light: #ffffff;
+     --text-muted: #6b7280;
+     --bg-light: #f9f9f9;
+     --bg-white: #ffffff;
+     --border-color: #eee;
+     
+     /* Fonts */
+     --font-family: 'Poppins', sans-serif;
+     
+     /* Sizing & Radius */
+     --header-height: 4.5rem;
+     --border-radius: 12px;
+     --section-padding: 4rem 0;
+     --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+     --card-shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.1);
+   }
+   
+   /* =================================
+      BASE & RESET
+      ================================= */
+   *,
+   *::before,
+   *::after {
+     box-sizing: border-box;
+     margin: 0;
+     padding: 0;
+   }
+   
+   html {
+     scroll-behavior: smooth;
+   }
+   
+   body {
+     font-family: var(--font-family);
+     font-size: 16px;
+     line-height: 1.6;
+     color: var(--text-dark);
+     background-color: var(--bg-white);
+   }
+   
+   h1, h2, h3, h4 {
+     font-weight: 600;
+     line-height: 1.2;
+   }
+   
+   a {
+     text-decoration: none;
+     color: var(--sea);
+     transition: color 0.3s ease;
+   }
+   a:hover {
+     color: var(--ocean);
+   }
+   
+   ul {
+     list-style: none;
+   }
+   
+   img, video {
+     max-width: 100%;
+     height: auto;
+   }
+   
+   /* =================================
+      REUSABLE COMPONENTS
+      ================================= */
+   .container {
+     max-width: 1140px;
+     margin-left: 1.5rem;
+     margin-right: 1.5rem;
+   }
+   
+   .grid {
+     display: grid;
+     gap: 1.5rem;
+   }
+   
+   .section {
+     padding: var(--section-padding);
+   }
+   
+   .section__title {
+     font-size: 2rem;
+     font-weight: 700;
+     color: var(--ocean);
+     text-align: center;
+     margin-bottom: 2rem;
+   }
+   
+   /* --- Buttons --- */
+   .button {
+     display: inline-block;
+     padding: 0.75rem 1.5rem;
+     border-radius: 8px;
+     font-weight: 600;
+     text-align: center;
+     cursor: pointer;
+     transition: all 0.3s ease;
+     border: 2px solid transparent;
+   }
+   .button--large {
+     padding: 1rem 2rem;
+     font-size: 1.1rem;
+   }
+   .button--small {
+     padding: 0.5rem 1rem;
+     font-size: 0.9rem;
+   }
+   
+   /* Tombol Biru (Primary) */
+   .button--primary {
+     background-color: var(--sea);
+     color: var(--text-light);
+     border-color: var(--sea);
+   }
+   .button--primary:hover {
+     background-color: #0095e0;
+     border-color: #0095e0;
+     color: var(--text-light);
+     transform: scale(1.03);
+     box-shadow: 0 4px 15px rgba(0, 166, 251, 0.3); /* Neon glow */
+   }
+   
+   /* Tombol Outline (Secondary) */
+   .button--outline {
+     background-color: transparent;
+     color: var(--ocean);
+     border-color: var(--ocean);
+   }
+   .button--outline:hover {
+     background-color: var(--ocean);
+     color: var(--text-light);
+     transform: scale(1.03);
+   }
+   
+   /* Khusus Hero Outline (terang di atas video gelap) */
+   .hero .button--outline {
+     color: var(--text-light);
+     border-color: var(--text-light);
+   }
+   .hero .button--outline:hover {
+     background-color: var(--text-light);
+     color: var(--ocean);
+   }
+   
+   
+   /* =================================
+      HEADER & NAV (Mobile First)
+      ================================= */
+   .header {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     background-color: var(--bg-white);
+     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+     z-index: 100;
+     transition: background-color 0.3s ease;
+   }
+   
+   /* Efek 'scrolled' (ditambah JS) */
+   .header.scrolled {
+     background-color: rgba(255, 255, 255, 0.95);
+     backdrop-filter: blur(5px);
+   }
+   
+   .nav {
+     height: var(--header-height);
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+   }
+   
+   .nav__logo {
+     font-size: 1.5rem;
+     font-weight: 700;
+     color: var(--ocean);
+   }
+   
+   .nav__actions {
+     display: flex;
+     align-items: center;
+     gap: 1rem;
+   }
+   
+   .nav__cta {
+     display: none; /* Sembunyikan di mobile */
+   }
+   
+   .nav__toggle {
+     font-size: 1.5rem;
+     cursor: pointer;
+     color: var(--ocean);
+   }
+   
+   .nav__menu {
+     position: fixed;
+     top: 0;
+     right: -100%; /* Sembunyi di luar layar */
+     width: 80%;
+     height: 100vh;
+     background-color: var(--ocean);
+     padding: 4rem 2rem;
+     transition: right 0.4s ease;
+     z-index: 101;
+   }
+   
+   /* Efek 'show-menu' (ditambah JS) */
+   .nav__menu.show-menu {
+     right: 0;
+   }
+   
+   .nav__list {
+     display: flex;
+     flex-direction: column;
+     gap: 2rem;
+   }
+   
+   .nav__link {
+     font-size: 1.2rem;
+     color: var(--text-light);
+     font-weight: 600;
+   }
+   .nav__link.active, .nav__link:hover {
+     color: var(--sea);
+   }
+   
+   .nav__close {
+     position: absolute;
+     top: 1.5rem;
+     right: 1.5rem;
+     font-size: 2rem;
+     color: var(--text-light);
+     cursor: pointer;
+   }
+   
+   /* =================================
+      HERO SECTION
+      ================================= */
+   .hero {
+     position: relative;
+     height: 100vh;
+     min-height: 600px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     text-align: center;
+     overflow: hidden;
+   }
+   
+   .hero-jpg {
+     position: absolute;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     z-index: 1;
+   }
+   .hero-jpg img {
+     width: 100%;
+     height: 100%;
+     object-fit: cover; /* Cover seluruh area */
+   }
+   
+   .hero__overlay {
+     position: absolute;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background-color: rgba(0, 0, 0, 0.5); /* Overlay gelap tipis */
+     z-index: 2;
+   }
+   
+   .hero__content {
+     position: relative;
+     z-index: 3;
+     color: var(--text-light);
+   }
+   
+   .hero__title {
+     font-size: 2.5rem;
+     font-weight: 700;
+     margin-bottom: 1rem;
+   }
+   
+   .hero__subtitle {
+     font-size: 1.1rem;
+     font-weight: 300;
+     margin-bottom: 2rem;
+     max-width: 600px;
+     margin-left: auto;
+     margin-right: auto;
+   }
+   
+   .hero__cta-group {
+     display: flex;
+     flex-direction: column;
+     gap: 1rem;
+     align-items: center;
+   }
+   
+   /* Animasi pulse di CTA utama */
+   .hero__cta-primary {
+     animation: pulse 2s infinite ease-out;
+   }
+   
+   @keyframes pulse {
+     0%, 100% {
+       transform: scale(1);
+       box-shadow: 0 0 0 0 rgba(0, 166, 251, 0.4);
+     }
+     70% {
+       transform: scale(1.05);
+       box-shadow: 0 0 0 10px rgba(0, 166, 251, 0);
+     }
+   }
+   
+   /* =================================
+      STATS SECTION
+      ================================= */
+   .stats {
+     background-color: var(--bg-light);
+     padding: 2rem 0;
+   }
+   .stats__container {
+     grid-template-columns: repeat(2, 1fr);
+     text-align: center;
+   }
+   .stats__item h3 {
+     font-size: 2rem;
+     color: var(--ocean);
+   }
+   .stats__item p {
+     color: var(--text-muted);
+   }
+   .stats__item .stats__icon {
+     font-weight: 700;
+     color: var(--ocean);
+     font-size: 1.5rem;
+   }
+   
+   /* =================================
+      PRODUCTS SECTION
+      ================================= */
+   .products__grid {
+     grid-template-columns: repeat(2, 1fr); /* 2 kolom di mobile */
+   }
+   
+   .product__card {
+     background-color: var(--bg-white);
+     border-radius: var(--border-radius);
+     box-shadow: var(--card-shadow);
+     overflow: hidden;
+     transition: all 0.3s ease;
+   }
+   .product__card:hover {
+     transform: translateY(-5px); /* Hover lift */
+     box-shadow: var(--card-shadow-hover);
+   }
+   
+   .product__img {
+     width: 100%;
+     aspect-ratio: 4/3;
+     object-fit: cover;
+   }
+   
+   .product__data {
+     padding: 1.25rem;
+   }
+   .product__name {
+     font-size: 1.25rem;
+     color: var(--ocean);
+     margin-bottom: 0.25rem;
+   }
+   .product__spec {
+     color: var(--text-muted);
+     font-size: 0.9rem;
+     margin-bottom: 1rem;
+   }
+   
+   .section__action {
+     text-align: center;
+     margin-top: 2rem;
+   }
+   
+   /* =================================
+      GLOBAL MAP PREVIEW
+      ================================= */
+   .map-preview {
+     background-color: var(--bg-light);
+   }
+   .map__container {
+     position: relative;
+     text-align: center;
+   }
+   .map__image {
+     max-width: 800px;
+     margin: 0 auto;
+     opacity: 0.5;
+   }
+   /* Animasi dot */
+   .map__dot {
+     position: absolute;
+     width: 15px;
+     height: 15px;
+     background-color: var(--sea);
+     border-radius: 50%;
+     box-shadow: 0 0 0 0 rgba(0, 166, 251, 1);
+     animation: map-pulse 1.5s infinite;
+   }
+   .map__dot:nth-child(3) {
+     animation-delay: 0.5s;
+   }
+   .map__dot:nth-child(4) {
+     animation-delay: 1s;
+   }
+   
+   @keyframes map-pulse {
+     0% {
+       transform: scale(0.9);
+       box-shadow: 0 0 0 0 rgba(0, 166, 251, 0.7);
+     }
+     70% {
+       transform: scale(1);
+       box-shadow: 0 0 0 10px rgba(0, 166, 251, 0);
+     }
+     100% {
+       transform: scale(0.9);
+       box-shadow: 0 0 0 0 rgba(0, 166, 251, 0);
+     }
+   }
+   
+   /* =================================
+      WHY CHOOSE US
+      ================================= */
+   .why-us__grid {
+     grid-template-columns: repeat(2, 1fr); /* 2 kolom di mobile */
+   }
+   .why-us__card {
+     background-color: var(--bg-white);
+     padding: 1.5rem;
+     border-radius: var(--border-radius);
+     text-align: center;
+     box-shadow: var(--card-shadow);
+     transition: all 0.3s ease;
+   }
+   .why-us__card:hover {
+     transform: translateY(-5px);
+     box-shadow: var(--card-shadow-hover);
+   }
+   .why-us__card h3 {
+     font-size: 1.2rem;
+     color: var(--ocean);
+     margin-bottom: 0.5rem;
+   }
+   .why-us__card p {
+     font-size: 0.9rem;
+     color: var(--text-muted);
+   }
+   
+   /* =================================
+      TESTIMONIALS
+      ================================= */
+   .testimonials {
+     background-color: var(--bg-light);
+   }
+   .testimonial__slider-container {
+     position: relative;
+     max-width: 700px;
+     margin: 0 auto;
+     overflow: hidden;
+   }
+   .testimonial__slider {
+     display: flex;
+     transition: transform 0.5s ease;
+   }
+   .testimonial__slide {
+     min-width: 100%;
+     padding: 2rem;
+     background-color: var(--bg-white);
+     border-radius: var(--border-radius);
+     box-shadow: var(--card-shadow);
+     text-align: center;
+     display: none; /* JS akan handle 'active' */
+   }
+   .testimonial__slide.active {
+     display: block;
+   }
+   .testimonial__quote {
+     font-size: 1.1rem;
+     font-style: italic;
+     color: var(--text-muted);
+     margin-bottom: 1.5rem;
+   }
+   .testimonial__author {
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     gap: 1rem;
+   }
+   .testimonial__author img {
+     width: 50px;
+     height: 50px;
+     border-radius: 50%;
+     object-fit: cover;
+   }
+   .testimonial__author strong {
+     color: var(--ocean);
+   }
+   .testimonial__author span {
+     font-size: 0.9rem;
+     color: var(--text-muted);
+   }
+   .testimonial__nav {
+     position: absolute;
+     top: 50%;
+     transform: translateY(-50%);
+     width: 100%;
+     display: flex;
+     justify-content: space-between;
+     padding: 0 0.5rem;
+   }
+   .testimonial__prev, .testimonial__next {
+     background-color: var(--bg-white);
+     border: 1px solid var(--border-color);
+     width: 40px;
+     height: 40px;
+     border-radius: 50%;
+     font-size: 1.5rem;
+     color: var(--ocean);
+     cursor: pointer;
+     transition: all 0.3s ease;
+   }
+   .testimonial__prev:hover, .testimonial__next:hover {
+     background-color: var(--ocean);
+     color: var(--text-light);
+   }
+   
+   /* =================================
+      CTA BANNER
+      ================================= */
+   .cta-banner {
+     background-color: var(--ocean);
+     color: var(--text-light);
+     text-align: center;
+   }
+   .cta-banner h2 {
+     font-size: 2rem;
+     margin-bottom: 0.5rem;
+   }
+   .cta-banner p {
+     margin-bottom: 1.5rem;
+     font-weight: 300;
+   }
+   .cta-banner .button--primary {
+     background-color: var(--sea);
+   }
+   
+   /* =================================
+      FOOTER
+      ================================= */
+   .footer {
+     background-color: var(--text-dark);
+     color: var(--text-light);
+     padding-top: 4rem;
+   }
+   .footer__container {
+     grid-template-columns: 1fr;
+     gap: 2rem;
+   }
+   .footer__title {
+     font-size: 1.2rem;
+     color: var(--text-light);
+     margin-bottom: 1rem;
+   }
+   .footer__section p, .footer__section li {
+     margin-bottom: 0.5rem;
+     color: var(--text-muted);
+   }
+   .footer__section a {
+     color: var(--text-muted);
+   }
+   .footer__section a:hover {
+     color: var(--sea);
+   }
+   .footer__social {
+     display: flex;
+     gap: 1rem;
+   }
+   .footer__copyright {
+     text-align: center;
+     padding: 1.5rem 0;
+     margin-top: 2rem;
+     border-top: 1px solid #444;
+     color: var(--text-muted);
+     font-size: 0.9rem;
+   }
+
+   /* ABOUT HTML */
+   /* =================================
+   STYLES: HALAMAN ABOUT
+   ================================= */
+
+/* --- Page Hero (Banner Judul Halaman) --- */
+.page-hero {
+  position: relative;
+  padding: 6rem 0 4rem 0;
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: var(--text-light);
+  margin-top: var(--header-height); /* Agar tidak tertutup header */
+}
+
+.page-hero__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--ocean);
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+  opacity: 0.9;
+}
+/* Overlay gradien gelap */
+.page-hero__overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(0deg, rgba(1, 59, 115, 0.8), rgba(1, 59, 115, 0.5));
+}
+
+.page-hero__content {
+  position: relative;
+  z-index: 2;
+}
+
+.page-hero__title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.page-hero__subtitle {
+  font-size: 1.1rem;
+  font-weight: 300;
+}
+
+/* --- Visi & Misi --- */
+.section__subtitle { /* Subjudul yang lebih kecil dari section__title */
+  font-size: 1.5rem;
+  color: var(--ocean);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.vision-mission__grid {
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+/* --- Timeline --- */
+.timeline {
+  background-color: var(--bg-light);
+}
+.timeline__container {
+  position: relative;
+  max-width: 800px; /* Batasi lebar agar mudah dibaca */
+  margin: 0 auto;
+}
+
+/* Garis vertikal timeline */
+.timeline__container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 10px; /* Posisi garis di mobile */
+  width: 4px;
+  background-color: var(--border-color);
+  border-radius: 2px;
+}
+
+.timeline__item {
+  position: relative;
+  margin-bottom: 2rem;
+  padding-left: 3rem; /* Jarak untuk dot dan garis */
+}
+
+.timeline__dot {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 24px;
+  height: 24px;
+  background-color: var(--sea);
+  border: 4px solid var(--bg-light);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.timeline__date {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ocean);
+  margin-bottom: 0.25rem;
+}
+.timeline__content h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+/* --- Certifications --- */
+.certifications__grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.cert__item {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: var(--border-radius);
+  transition: all 0.3s ease;
+}
+.cert__item:hover {
+  box-shadow: var(--card-shadow);
+  transform: translateY(-5px);
+}
+.cert__icon-placeholder {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ocean);
+  margin-bottom: 0.5rem;
+  /* Ganti dengan <img> atau <i> icon font */
+}
+
+/* --- Facility Gallery --- */
+.facility {
+  background-color: var(--bg-light);
+}
+.facility__grid {
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+.facility__grid img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+}
+
+/* --- Team --- */
+.team__grid {
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+.team__card {
+  background-color: var(--bg-white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+.team__card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--card-shadow-hover);
+}
+.team__img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 1rem auto;
+  border: 4px solid var(--bg-white);
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.team__name {
+  font-size: 1.25rem;
+  color: var(--ocean);
+  margin-bottom: 0.25rem;
+}
+.team__title {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* =================================
+   STYLES: HALAMAN PRODUCTS
+   ================================= */
+
+/* --- Products Page Grid --- */
+.products-page__grid {
+  grid-template-columns: 1fr; /* 1 kolom di mobile */
+}
+
+/* Kartu produk menggunakan style .product__card yang sudah ada */
+/* Kita hanya perlu mengubah tombol "Request Quotation" menjadi "View Details" */
+.product__card .open-modal-btn {
+  background-color: transparent;
+  border: 2px solid var(--ocean);
+  color: var(--ocean);
+}
+.product__card .open-modal-btn:hover {
+  background-color: var(--ocean);
+  color: var(--text-light);
+}
+
+/* =================================
+   STYLES: MODAL
+   ================================= */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 1000;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Sembunyikan modal, gunakan opacity & visibility untuk transisi */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* Status Aktif Modal (ditambah oleh JS) */
+.modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7); /* Latar belakang gelap */
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+
+.modal__content {
+  position: relative;
+  z-index: 1001;
+  background-color: var(--bg-white);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  
+  /* Transisi pop-up */
+  transform: scale(0.9);
+  transition: transform 0.3s ease 0.1s;
+}
+.modal.active .modal__content {
+  transform: scale(1);
+}
+
+.modal__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+}
+.modal__close:hover {
+  color: var(--text-dark);
+}
+
+.modal__img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.modal__title {
+  font-size: 2rem;
+  color: var(--ocean);
+  margin-bottom: 0.5rem;
+}
+
+.modal__desc h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.modal__desc p {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  white-space: pre-line; /* Membaca \n dari JS */
+}
+
+.modal__cta {
+  width: 100%;
+}
+
+/* Mencegah body scroll saat modal aktif */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* =================================
+   STYLES: HALAMAN GLOBAL EXPORT
+   ================================= */
+
+/* --- Stats Counter --- */
+.stats-counter {
+  background-color: var(--ocean);
+  color: var(--text-light);
+  padding: 4rem 0;
+}
+.stats-counter__item {
+  text-align: center;
+}
+.stats-counter__item h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  display: inline-block;
+}
+.stats-counter__item span {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--sea);
+}
+.stats-counter__item p {
+  font-size: 1rem;
+  font-weight: 300;
+  opacity: 0.8;
+}
+
+/* --- Export Map --- */
+.export-map {
+  background-color: var(--bg-light);
+}
+.export-map__container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+  background: #FFF;
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+}
+.export-map__svg {
+  width: 100%;
+  height: auto;
+}
+
+/* Style Peta */
+.export-map__svg .land {
+  fill: #f0f0f0;
+  stroke: #ccc;
+  stroke-width: 0.5px;
+}
+.export-map__svg .origin-dot {
+  fill: var(--ocean);
+  animation: map-pulse 1.5s infinite; /* Pakai animasi pulse dari home */
+}
+
+/* Style Rute Animasi */
+.export-map__svg .route-line {
+  fill: none;
+  stroke: var(--sea);
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  
+  /* Persiapan Animasi: Tentukan panjang dash & sembunyikan */
+  /* Nilai ini (500) harus disesuaikan dengan panjang path asli */
+  stroke-dasharray: 500; 
+  stroke-dashoffset: 500;
+}
+
+/* Animasi 'stroke-dashoffset' (menggambar garis) */
+@keyframes draw-route {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Terapkan animasi saat container terlihat (dideteksi JS) */
+.export-map__container.in-view .route-line {
+  /* Durasi: 2s, Tunda: 0.5s, Tipe: ease-out */
+  animation: draw-route 2s 0.5s ease-out forwards; 
+}
+/* Tunda animasi untuk rute yang berbeda */
+.export-map__container.in-view .route-line:nth-child(3) {
+  animation-delay: 0.8s;
+}
+.export-map__container.in-view .route-line:nth-child(4) {
+  animation-delay: 1.1s;
+}
+
+/* --- Destination List --- */
+.destinations__grid {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 700px;
+  margin: 0 auto;
+}
+.destinations__item {
+  background-color: var(--bg-light);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* =================================
+   STYLES: HALAMAN CONTACT
+   ================================= */
+   .contact-page__grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  
+  /* --- Form --- */
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+  }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: var(--font-family);
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--sea);
+    box-shadow: 0 0 0 3px rgba(0, 166, 251, 0.2);
+  }
+  .form-group textarea {
+    resize: vertical; /* Izinkan user resize tinggi */
+  }
+  .form-submit-btn {
+    width: 100%;
+  }
+  
+  /* Pesan status form (untuk JS) */
+  .form-status {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    display: none; /* Sembunyi by default */
+  }
+  .form-status.success {
+    display: block;
+    background-color: #e6f9f0;
+    color: #008a4c;
+  }
+  .form-status.error {
+    display: block;
+    background-color: #fdeaea;
+    color: #d93025;
+  }
+  
+  /* --- Contact Info --- */
+  .contact-info__item {
+    margin-bottom: 2rem;
+  }
+  .contact-info__item h3 {
+    font-size: 1.25rem;
+    color: var(--ocean);
+    margin-bottom: 0.5rem;
+  }
+  .contact-info__item p {
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+  .contact-link {
+    display: block;
+    font-weight: 600;
+    color: var(--sea);
+    margin-top: 0.5rem;
+  }
+  .contact-link.contact-link--whatsapp {
+    color: #25D366;
+  }
+  .contact-link:hover {
+    text-decoration: underline;
+  }
+  
+  .contact-map iframe {
+    border-radius: var(--border-radius);
+    filter: grayscale(30%); /* Efek 'tone-down' modern */
+  }
+  
+   /* =================================
+      RESPONSIVE (Desktop)
+      ================================= */
+   
+   /* Medium devices (tablets, 768px and up) */
+   @media (min-width: 768px) {
+     .container {
+       margin-left: auto;
+       margin-right: auto;
+     }
+     
+     /* --- Nav --- */
+     .nav__toggle, .nav__close {
+       display: none;
+     }
+     .nav__cta {
+       display: inline-block; /* Tampilkan CTA di desktop */
+     }
+     .nav__menu {
+       position: static;
+       width: auto;
+       height: auto;
+       background-color: transparent;
+       padding: 0;
+     }
+     .nav__list {
+       flex-direction: row;
+       gap: 2rem;
+     }
+     .nav__link {
+       font-size: 1rem;
+       color: var(--text-dark);
+       font-weight: 400;
+     }
+     .nav__link.active {
+       color: var(--ocean);
+       font-weight: 600;
+     }
+     .nav__link:hover {
+       color: var(--ocean);
+     }
+     
+     /* --- Hero --- */
+     .hero__title {
+       font-size: 3.5rem;
+     }
+     .hero__cta-group {
+       flex-direction: row;
+       justify-content: center;
+       gap: 1.5rem;
+     }
+     
+     /* --- Stats --- */
+     .stats__container {
+       grid-template-columns: repeat(4, 1fr);
+     }
+     
+     /* --- Products --- */
+     .products__grid {
+       grid-template-columns: repeat(4, 1fr); /* 4 kolom di desktop */
+     }
+     
+     /* --- Why Us --- */
+     .why-us__grid {
+       grid-template-columns: repeat(4, 1fr); /* 4 kolom di desktop */
+     }
+     
+     /* --- Footer --- */
+     .footer__container {
+       grid-template-columns: repeat(3, 1fr);
+     }
+
+     .page-hero {
+      min-height: 45vh;
+    }
+    .page-hero__title {
+      font-size: 3.5rem;
+    }
+    
+    .vision-mission__grid {
+      grid-template-columns: 1fr 1fr; /* 2 kolom di desktop */
+      gap: 3rem;
+    }
+    
+    .timeline__container::before {
+      left: 50%; /* Pindahkan garis ke tengah di desktop */
+      transform: translateX(-50%);
+    }
+    
+    .timeline__item {
+      width: 50%;
+      padding-left: 0;
+      padding-right: 3rem; /* Jarak item kiri */
+      margin-bottom: 3rem;
+    }
+    
+    /* Item sisi kanan */
+    .timeline__item:nth-child(even) {
+      margin-left: 50%;
+      padding-left: 3rem; /* Jarak item kanan */
+      padding-right: 0;
+    }
+    
+    .timeline__dot {
+      left: 50%;
+      transform: translateX(-50%);
+      top: 5px;
+    }
+    
+    .timeline__content {
+      text-align: right;
+    }
+    .timeline__item:nth-child(even) .timeline__content {
+      text-align: left;
+    }
+    
+    .certifications__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .facility__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .team__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stats-counter .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .stats-counter__item h2,
+    .stats-counter__item span {
+      font-size: 3.5rem;
+    }
+    
+    .destinations__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+   }
+   
+   /* Large devices (desktops, 1024px and up) */
+   @media (min-width: 1024px) {
+     .hero__title {
+       font-size: 4rem;
+    }
+  }
+
+/* =================================
+   RESPONSIVE (Desktop) - PRODUCTS
+   ================================= */
+   @media (min-width: 576px) {
+    .products-page__grid {
+      grid-template-columns: repeat(2, 1fr); /* 2 kolom di tablet kecil */
+    }
+  }
+  
+  @media (min-width: 992px) {
+    .products-page__grid {
+      grid-template-columns: repeat(3, 1fr); /* 3 kolom di desktop */
+    }
+
+    .contact-page__grid {
+      grid-template-columns: 1fr 1fr; /* 2 kolom di desktop */
+      gap: 4rem;
+    }
+  }

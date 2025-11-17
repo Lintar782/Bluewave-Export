@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Catalog | BlueWave International Seafood</title>
+    <meta name="description" content="Jelajahi katalog produk seafood premium kami: Tuna, Salmon, Udang, Kepiting, Cumi, dan Lobster. Menerima permintaan ekspor.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <script src="main.js" defer></script>
+</head>
+<body>
+
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo">BlueWave</a>
+            
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="index.html" class="nav__link">Home</a></li>
+                    <li class="nav__item"><a href="about.html" class="nav__link">About Us</a></li>
+                    <li class="nav__item"><a href="products.html" class="nav__link active">Products</a></li>
+                    <li class="nav__item"><a href="global-export.html" class="nav__link">Global Export</a></li>
+                    <li class="nav__item"><a href="contact.html" class="nav__link">Contact</a></li>
+                </ul>
+                <div class="nav__close" id="nav-close">×</div>
+            </div>
+            
+            <div class="nav__actions">
+                <a href="contact.html" class="button button--primary nav__cta">Contact Export</a>
+                <div class="nav__toggle" id="nav-toggle">
+                    ☰
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="page-hero">
+            <div class="page-hero__overlay" style="background-image: url('assets/images/product-banner.jpg');"></div>
+            <div class="page-hero__content container">
+                <h1 class="page-hero__title">Our Premium Product Catalog</h1>
+                <p class="page-hero__subtitle">Sustainable. Traceable. Unbeatable Quality.</p>
+            </div>
+        </section>
+
+        <section class="products-page section" id="product-catalog">
+            <div class="container">
+                <div class="products-page__grid grid">
+                    
+                    <article class="product__card" 
+                             data-name="Yellowfin Tuna" 
+                             data-image="assets/images/product-tuna.jpg" 
+                             data-specs="Origin: Indonesia (FAO 71) | Size: 2-5kg per Loin | Packing: Individual Vacuum Pack (IVP), 25kg Bulk Box | Grade: A / AA (Sashimi Grade)">
+                        <img src="yellowfin-tuna.avif" alt="Premium Yellowfin Tuna" class="product__img">
+                        <div class="product__data">
+                            <h3 class="product__name">Yellowfin Tuna</h3>
+                            <p class="product__spec">Loin, Saku, Steak</p>
+                            <button type="button" class="button button--small open-modal-btn">View Details</button>
+                        </div>
+                    </article>
+
+                    <article class="product__card"
+                             data-name="Atlantic Salmon"
+                             data-image="assets/images/product-salmon.jpg"
+                             data-specs="Origin: Norway (ASC Certified) | Size: 1-2kg per Fillet | Packing: 10kg Styrofoam Box | Grade: Superior Grade, Trim C/D/E">
+                        <img src="atlantic-salmon.avif" alt="Atlantic Salmon" class="product__img">
+                        <div class="product__data">
+                            <h3 class="product__name">Atlantic Salmon</h3>
+                            <p class="product__spec">Fillet, Portions</p>
+                            <button type="button" class="button button--small open-modal-btn">View Details</button>
+                        </div>
+                    </article>
+                    
+                    <article class="product__card"
+                             data-name="Vannamei Shrimp"
+                             data-image="assets/images/product-shrimp.jpg"
+                             data-specs="Origin: Indonesia (BAP Certified) | Size: 21/25, 26/30, 31/40 | Packing: 10x1kg (Semi-IQF), 6x1.8kg (Block) | Type: HOSO, PDTO, PUD">
+                        <img src="vannamei-shrimp.avif" alt="Vannamei Shrimp" class="product__img">
+                        <div class="product__data">
+                            <h3 class="product__name">Vannamei Shrimp</h3>
+                            <p class="product__spec">HOSO, PDTO, PUD</p>
+                            <button type="button" class="button button--small open-modal-btn">View Details</button>
+                        </div>
+                    </article>
+                    
+                    <article class="product__card"
+                             data-name="Blue Swimming Crab"
+                             data-image="assets/images/product-crab.jpg"
+                             data-specs="Origin: Indonesia | Size: Jumbo Lump, Colossal, Lump | Packing: 1lb Pasteurized Cans, 12 Cans/Master Carton | Grade: Premium Export">
+                        <img src="blue-swimming-crab.avif" alt="Blue Swimming Crab" class="product__img">
+                        <div class="product__data">
+                            <h3 class="product__name">Blue Swimming Crab</h3>
+                            <p class="product__spec">Jumbo Lump, Pasteurized</p>
+                            <button type="button" class="button button--small open-modal-btn">View Details</button>
+                        </div>
+                    </article>
+                    
+                    <article class="product__card"
+                             data-name="Loligo Squid"
+                             data-image="assets/images/product-squid.jpg"
+                             data-specs="Origin: Indonesia (FAO 71) | Size: U5, U7, U10 (pieces/kg) | Packing: 10kg Block Frozen | Type: Whole Round, Tubes, Rings">
+                        <img src="loligo-squid.avif" alt="Loligo Squid" class="product__img">
+                        <div class="product__data">
+                            <h3 class="product__name">Loligo Squid</h3>
+                            <p class="product__spec">Tubes, Rings, Whole</p>
+                            <button type="button" class="button button--small open-modal-btn">View Details</button>
+                        </div>
+                    </article>
+                    
+                    <article class="product__card"
+                             data-name="Spiny Lobster"
+                             data-image="assets/images/product-lobster.jpg"
+                             data-specs="Origin: Indonesia | Size: 300-500g, 500-800g, 800g up | Packing: Individually Wrapped (IWP), 10kg Box | Type: Whole Frozen, Tails">
+                        <img src="spinny-lobster.avif" alt="Spiny Lobster" class="product__img">
+                        <div class="product__data">
+                            <h3 class="product__name">Spiny Lobster</h3>
+                            <p class="product__spec">Whole, Tails</p>
+                            <button type="button" class="button button--small open-modal-btn">View Details</button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-banner section">
+            <div class="container cta-banner__content">
+                <h2>Ready to Source Premium Seafood?</h2>
+                <p>Contact our export manager today for a personalized quotation.</p>
+                <a href="contact.html" class="button button--primary button--large">Request Quotation</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container container grid">
+            <div class="footer__section">
+                <h3 class="footer__title">BlueWave</h3>
+                <p>Premium Seafood Exporter</p>
+                <div class="footer__social">
+                    <a href="#" target="_blank">LinkedIn</a>
+                    <a href="#" target="_blank">Alibaba</a>
+                    <a href="https://github.com/Lintar782">Github</a>
+                </div>
+            </div>
+            <div class="footer__section">
+                <h3 class="footer__title">Quick Links</h3>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="global-export.html">Global Export</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer__section">
+                <h3 class="footer__title">Contact</h3>
+                <ul>
+                    <li>info@bluewave.com</li>
+                    <li>+62 21 1234 5678</li>
+                    <li>Jakarta, Indonesia</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer__copyright">
+            <p>© 2025 BlueWave International. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+        <div class="modal__overlay" id="modal-overlay" tabindex="-1"></div>
+        
+        <div class="modal__content">
+            <button class="modal__close" id="modal-close" aria-label="Close modal">&times;</button>
+            <img src="" alt="" id="modal-img" class="modal__img">
+            
+            <h2 id="modal-title" class="modal__title">Product Name</h2>
+            
+            <div class="modal__desc">
+                <h3>Specifications</h3>
+                <p id="modal-specs"></p>
+            </div>
+            
+            <a href="contact.html" class="button button--primary modal__cta">Request Quotation</a>
+        </div>
+    </div>
+
+</body>
+</html>
